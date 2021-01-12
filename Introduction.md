@@ -29,7 +29,10 @@ The placeholder `--number_of_entries_--` simply specifies the number of entries 
 
 ## Authenticated request
 If you want to request data like the device log, an ipv6 address for a interface or other sensitive data, you will need authentication.  
-The algorithm used for authentication is a basic SOAP auth, as specified in [RFC 2069](http://tools.ietf.org/html/rfc2069), if you are unfamiliar with it read [Basic SOAP Authentication](https://github.com/tb1402/speedport_pro_soap/wiki/Basic-SOAP-Authentication).  
+The algorithm used for authentication is a basic SOAP digest auth, as specified in [RFC 2069](http://tools.ietf.org/html/rfc2069), if you are unfamiliar with it read [Basic SOAP Authentication](https://github.com/tb1402/speedport_pro_soap/wiki/Basic-SOAP-Authentication).  
 
 In order to get the nonce from the Speedport Pro, you have to send your request, which contains sensitive fields, once. In the response you will find the authentication header(`WWW-Authenticate`) containing the nonce as well as the realm.  
 The username for the auth is "dslf-config" and the password is yours from the web configuration menu.
+
+After you calculated the response, just add the Authorization header to your request from before and resend it, now you can access the data.  
+`Authorization: Digest username="dslf-config", realm="<given_realm>", nonce="<given_nonce>", uri="/", response="<calculated_response>", algorithm=MD5`
