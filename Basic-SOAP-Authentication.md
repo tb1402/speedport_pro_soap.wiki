@@ -1,0 +1,1 @@
+In the following the scheme of a basic SOAP Digest authentication is explained, digest in this case simply means, that we will work with multiple rounds of hashing.
