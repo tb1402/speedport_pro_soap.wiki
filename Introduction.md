@@ -11,10 +11,9 @@ A request follows basic SOAP header and data scheme and is structured as follows
 * * SOAPAction: urn:telekom-de:device:TO_InternetGatewayDevice:2#GetParameterValues (IMPORTANT!)
 * * Content-Type: text/xml; charset=utf-8
 * Body:
-* `XML
-<soap-env:Envelope xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cwmp="urn:telekom-de.totr64-2-n">
-   <soap-env:Body>
-      <cwmp:GetParameterValues xmlns:cwmp="urn:dslforum-org:cwmp-1-0">
+* `<soap-env:Envelope xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"      xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cwmp="urn:telekom-de.totr64-2-n">
+  <soap-env:Body>
+    <cwmp:GetParameterValues xmlns:cwmp="urn:dslforum-org:cwmp-1-0">
          <cwmp:ParameterNames length="--number_of_entries_--">
             <entry__to__fetch>entry.description</entry__to__fetch>
          </cwmp:ParameterNames>
